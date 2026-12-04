@@ -1,0 +1,68 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.6,
+  "downfall": 0.4,
+  "effects": {
+    "sky_color": 4033535,
+    "fog_color": 9425151,
+    "water_color": 1993727,
+    "water_fog_color": 666240,
+    "grass_color": 3898367,
+    "foliage_color": 3108080,
+    "ambient_particle": {
+      "options": {
+        "type": "minecraft:white_ash"
+      },
+      "probability": 0.004
+    },
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {},
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "minecraft:cave",
+      "minecraft:cave_extra_underground",
+      "minecraft:canyon"
+    ]
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_redstone",
+      "minecraft:ore_diamond",
+      "minecraft:ore_lapis",
+      "minecraft:ore_copper",
+      "wardenmod:olu_ruh_maden"
+    ],
+    [],
+    [],
+    [
+      "minecraft:trees_plains",
+      "minecraft:flower_plains",
+      "minecraft:patch_grass_plain",
+      "wardenmod:olu_ruh_yuzey"
+    ],
+    [
+      "minecraft:freeze_top_layer"
+    ]
+  ]
+}

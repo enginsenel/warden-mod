@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "E E",
+    "E E"
+  ],
+  "key": {
+    "E": {
+      "item": "wardenmod:warden_ozu"
+    }
+  },
+  "result": {
+    "id": "wardenmod:warden_botlari",
+    "count": 1
+  }
+}

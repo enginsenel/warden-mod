@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "wardenmod",
+  "version": "${version}",
+  "name": "Warden Modu - BVA Diyarı",
+  "description": "Warden Özü, warden aletleri/zırhları ve mavi BVA Diyarı.",
+  "authors": [
+    "BVA"
+  ],
+  "license": "MIT",
+  "icon": "assets/wardenmod/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.bva.wardenmod.WardenMod"
+    ],
+    "client": [
+      "com.bva.wardenmod.client.WardenModClient"
+    ]
+  },
+  "mixins": [
+    "wardenmod.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

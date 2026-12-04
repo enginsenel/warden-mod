@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "wardenmod:block/warden_portali_ns"
+    },
+    "axis=z": {
+      "model": "wardenmod:block/warden_portali_ew"
+    }
+  }
+}

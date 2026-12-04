@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "wardenmod:platin_cevheri"
+  },
+  "result": {
+    "id": "wardenmod:platin_kulcesi"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

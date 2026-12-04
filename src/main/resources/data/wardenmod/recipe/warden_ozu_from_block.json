@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "wardenmod:warden_ozu_blogu"
+    }
+  ],
+  "result": {
+    "id": "wardenmod:warden_ozu",
+    "count": 9
+  }
+}

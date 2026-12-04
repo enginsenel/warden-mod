@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "wardenmod:block/derin_platin_cevheri"
+  }
+}

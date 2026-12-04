@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "EEE",
+    "EEE",
+    "EEE"
+  ],
+  "key": {
+    "E": {
+      "item": "wardenmod:warden_ozu"
+    }
+  },
+  "result": {
+    "id": "wardenmod:warden_ozu_blogu",
+    "count": 1
+  }
+}
