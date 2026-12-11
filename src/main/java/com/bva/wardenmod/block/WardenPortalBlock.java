@@ -65,7 +65,7 @@ public class WardenPortalBlock extends Block {
 	@Override
 	public void randomDisplayTick(BlockState state, World world, BlockPos pos, Random random) {
 		if (random.nextInt(3) == 0) {
-			world.addParticle(ParticleTypes.SCULK_SOUL,
+			world.addParticleClient(ParticleTypes.SCULK_SOUL,
 					pos.getX() + random.nextDouble(), pos.getY() + random.nextDouble(), pos.getZ() + random.nextDouble(),
 					0.0, 0.03, 0.0);
 		}
