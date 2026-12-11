@@ -27,7 +27,7 @@ public class WardenKoyunEntity extends SheepEntity {
 	}
 
 	public WardenKoyunEntity createChild(ServerWorld world, PassiveEntity entity) {
-		WardenKoyunEntity yavru = ModEntities.WARDEN_KOYUN.create(world);
+		WardenKoyunEntity yavru = ModEntities.WARDEN_KOYUN.create(world, SpawnReason.BREEDING);
 		if (yavru != null) {
 			yavru.setColor(DyeColor.CYAN);
 		}

@@ -2,6 +2,7 @@ package com.bva.wardenmod.entity;
 
 import com.bva.wardenmod.WardenMod;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
 import net.minecraft.entity.mob.WardenEntity;
@@ -10,49 +11,44 @@ import net.minecraft.entity.passive.PigEntity;
 import net.minecraft.entity.passive.SheepEntity;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 
 public final class ModEntities {
-	public static final EntityType<BeyazWardenEntity> BEYAZ_WARDEN = Registry.register(
-			Registries.ENTITY_TYPE,
-			WardenMod.id("beyaz_warden"),
+	public static final EntityType<BeyazWardenEntity> BEYAZ_WARDEN = register("beyaz_warden",
 			EntityType.Builder.create(BeyazWardenEntity::new, SpawnGroup.CREATURE)
 					.dimensions(0.9f, 2.9f)
 					.makeFireImmune()
-					.maxTrackingRange(16)
-					.build("beyaz_warden"));
+					.maxTrackingRange(16));
 
-	public static final EntityType<WardenRuhuEntity> WARDEN_RUHU = Registry.register(
-			Registries.ENTITY_TYPE,
-			WardenMod.id("warden_ruhu"),
+	public static final EntityType<WardenRuhuEntity> WARDEN_RUHU = register("warden_ruhu",
 			EntityType.Builder.create(WardenRuhuEntity::new, SpawnGroup.MISC)
 					.dimensions(0.9f, 2.9f)
 					.makeFireImmune()
-					.maxTrackingRange(16)
-					.build("warden_ruhu"));
+					.maxTrackingRange(16));
 
-	public static final EntityType<DiskEntity> DISK = Registry.register(
-			Registries.ENTITY_TYPE,
-			WardenMod.id("disk"),
+	public static final EntityType<DiskEntity> DISK = register("disk",
 			EntityType.Builder.<DiskEntity>create(DiskEntity::new, SpawnGroup.MISC)
 					.dimensions(0.3f, 0.3f)
 					.maxTrackingRange(4)
-					.trackingTickInterval(10)
-					.build("disk"));
+					.trackingTickInterval(10));
 
-	public static final EntityType<WardenKoyunEntity> WARDEN_KOYUN = Registry.register(Registries.ENTITY_TYPE,
-			WardenMod.id("warden_koyun"),
+	public static final EntityType<WardenKoyunEntity> WARDEN_KOYUN = register("warden_koyun",
 			EntityType.Builder.create(WardenKoyunEntity::new, SpawnGroup.CREATURE)
-					.dimensions(0.9f, 1.3f).maxTrackingRange(10).build("warden_koyun"));
-	public static final EntityType<WardenInekEntity> WARDEN_INEK = Registry.register(Registries.ENTITY_TYPE,
-			WardenMod.id("warden_inek"),
+					.dimensions(0.9f, 1.3f).maxTrackingRange(10));
+	public static final EntityType<WardenInekEntity> WARDEN_INEK = register("warden_inek",
 			EntityType.Builder.create(WardenInekEntity::new, SpawnGroup.CREATURE)
-					.dimensions(0.9f, 1.4f).maxTrackingRange(10).build("warden_inek"));
-	public static final EntityType<WardenDomuzEntity> WARDEN_DOMUZ = Registry.register(Registries.ENTITY_TYPE,
-			WardenMod.id("warden_domuz"),
+					.dimensions(0.9f, 1.4f).maxTrackingRange(10));
+	public static final EntityType<WardenDomuzEntity> WARDEN_DOMUZ = register("warden_domuz",
 			EntityType.Builder.create(WardenDomuzEntity::new, SpawnGroup.CREATURE)
-					.dimensions(0.9f, 0.9f).maxTrackingRange(10).build("warden_domuz"));
+					.dimensions(0.9f, 0.9f).maxTrackingRange(10));
 
 	private ModEntities() {
+	}
+
+	private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
+		RegistryKey<EntityType<?>> key = RegistryKey.of(RegistryKeys.ENTITY_TYPE, WardenMod.id(name));
+		return Registry.register(Registries.ENTITY_TYPE, key, builder.build(key));
 	}
 
 	public static void init() {

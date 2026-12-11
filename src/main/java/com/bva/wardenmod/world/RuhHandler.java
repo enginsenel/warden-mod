@@ -3,6 +3,7 @@ package com.bva.wardenmod.world;
 import com.bva.wardenmod.entity.ModEntities;
 import com.bva.wardenmod.entity.WardenRuhuEntity;
 import net.minecraft.entity.ExperienceOrbEntity;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -59,11 +60,11 @@ public final class RuhHandler {
 			spawnRuh(world, hero.getX() + Math.cos(a) * 4, hero.getY(), hero.getZ() + Math.sin(a) * 4,
 					(float) Math.toDegrees(a));
 		}
-		ExperienceOrbEntity.spawn(world, hero.getPos(), 200);
+		ExperienceOrbEntity.spawn(world, hero.getEntityPos(), 200);
 	}
 
 	private static void spawnRuh(ServerWorld world, double x, double y, double z, float yaw) {
-		WardenRuhuEntity ruh = ModEntities.WARDEN_RUHU.create(world);
+		WardenRuhuEntity ruh = ModEntities.WARDEN_RUHU.create(world, SpawnReason.MOB_SUMMONED);
 		if (ruh != null) {
 			ruh.refreshPositionAndAngles(x, y, z, yaw, 0.0f);
 			world.spawnEntity(ruh);

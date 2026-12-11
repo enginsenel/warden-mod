@@ -5,9 +5,9 @@ import net.minecraft.client.render.entity.CowEntityRenderer;
 import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.client.render.entity.PigEntityRenderer;
 import net.minecraft.client.render.entity.SheepEntityRenderer;
-import net.minecraft.entity.passive.CowEntity;
-import net.minecraft.entity.passive.PigEntity;
-import net.minecraft.entity.passive.SheepEntity;
+import net.minecraft.client.render.entity.state.CowEntityRenderState;
+import net.minecraft.client.render.entity.state.PigEntityRenderState;
+import net.minecraft.client.render.entity.state.SheepEntityRenderState;
 import net.minecraft.util.Identifier;
 
 /** Vanilla hayvan modellerini Warden dokularıyla çizer. */
@@ -23,7 +23,7 @@ public final class WardenHayvanRenderers {
 		}
 
 		@Override
-		public Identifier getTexture(CowEntity entity) {
+		public Identifier getTexture(CowEntityRenderState state) {
 			return TEXTURE;
 		}
 	}
@@ -36,7 +36,7 @@ public final class WardenHayvanRenderers {
 		}
 
 		@Override
-		public Identifier getTexture(PigEntity entity) {
+		public Identifier getTexture(PigEntityRenderState state) {
 			return TEXTURE;
 		}
 	}
@@ -49,7 +49,7 @@ public final class WardenHayvanRenderers {
 		}
 
 		@Override
-		public Identifier getTexture(SheepEntity entity) {
+		public Identifier getTexture(SheepEntityRenderState state) {
 			return TEXTURE;
 		}
 	}

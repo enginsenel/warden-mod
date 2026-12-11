@@ -26,7 +26,7 @@ public class WardenRuhuEntity extends BeyazWardenEntity {
 		this.setBodyYaw(this.getYaw());
 		this.setHeadYaw(this.getYaw());
 
-		if (this.getWorld() instanceof ServerWorld world) {
+		if (this.getEntityWorld() instanceof ServerWorld world) {
 			if (this.age % 3 == 0) {
 				world.spawnParticles(ParticleTypes.SOUL, this.getX(), this.getY() + 1.0, this.getZ(),
 						2, 0.4, 0.8, 0.4, 0.01);

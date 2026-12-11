@@ -4,9 +4,9 @@ import com.bva.wardenmod.WardenMod;
 import com.bva.wardenmod.block.ModBlocks;
 import com.bva.wardenmod.entity.ModEntities;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
-import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.render.BlockRenderLayer;
 import net.minecraft.client.render.entity.FlyingItemEntityRenderer;
 import net.minecraft.entity.mob.WardenEntity;
 import net.minecraft.entity.passive.CowEntity;
@@ -24,6 +24,6 @@ public class WardenModClient implements ClientModInitializer {
 		EntityRendererRegistry.<PigEntity>register(ModEntities.WARDEN_DOMUZ, WardenHayvanRenderers.Domuz::new);
 		EntityRendererRegistry.<SheepEntity>register(ModEntities.WARDEN_KOYUN, WardenHayvanRenderers.Koyun::new);
 		EntityRendererRegistry.register(ModEntities.DISK, FlyingItemEntityRenderer::new);
-		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.WARDEN_PORTALI, RenderLayer.getTranslucent());
+		BlockRenderLayerMap.putBlock(ModBlocks.WARDEN_PORTALI, BlockRenderLayer.TRANSLUCENT);
 	}
 }

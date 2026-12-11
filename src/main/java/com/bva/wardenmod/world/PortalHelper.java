@@ -101,7 +101,7 @@ public final class PortalHelper {
 
 	/** Portal bloğu çağırır; ışınlama güvenli olsun diye bir sonraki tick'te yapılır. */
 	public static void requestTeleport(ServerPlayerEntity player) {
-		int now = player.getServer().getTicks();
+		int now = player.getEntityWorld().getServer().getTicks();
 		Integer last = LAST_USE.get(player.getUuid());
 		if (last != null && now - last < COOLDOWN_TICKS) {
 			return;
@@ -125,7 +125,7 @@ public final class PortalHelper {
 	}
 
 	private static void teleport(MinecraftServer server, ServerPlayerEntity player) {
-		ServerWorld from = player.getServerWorld();
+		ServerWorld from = player.getEntityWorld();
 		boolean goingHome = from.getRegistryKey().equals(BVA_DIYARI);
 		ServerWorld to = goingHome ? server.getOverworld() : server.getWorld(BVA_DIYARI);
 		if (to == null) {
@@ -140,7 +140,7 @@ public final class PortalHelper {
 			target = buildReturnPortal(to, x, z);
 		}
 
-		player.teleport(to, target[0], target[1], target[2], player.getYaw(), player.getPitch());
+		player.teleport(to, target[0], target[1], target[2], Set.of(), player.getYaw(), player.getPitch(), true);
 		to.playSound(null, BlockPos.ofFloored(target[0], target[1], target[2]),
 				SoundEvents.ENTITY_WARDEN_EMERGE, SoundCategory.PLAYERS, 1.0f, 1.2f);
 		if (!goingHome) {
@@ -157,7 +157,7 @@ public final class PortalHelper {
 		double bestDist = Double.MAX_VALUE;
 		for (int x = cx - radius; x <= cx + radius; x++) {
 			for (int z = cz - radius; z <= cz + radius; z++) {
-				for (int y = world.getBottomY(); y < world.getTopY(); y++) {
+				for (int y = world.getBottomY(); y <= world.getTopYInclusive(); y++) {
 					m.set(x, y, z);
 					if (world.getBlockState(m).isOf(ModBlocks.WARDEN_PORTALI)) {
 						double d = (x - cx) * (x - cx) + (z - cz) * (z - cz);
@@ -197,7 +197,7 @@ public final class PortalHelper {
 		if (gy <= world.getBottomY() + 1) {
 			gy = 70;
 		}
-		gy = Math.min(gy, world.getTopY() - 8);
+		gy = Math.min(gy, world.getTopYInclusive() - 8);
 
 		BlockState air = Blocks.AIR.getDefaultState();
 		BlockState frame = Blocks.REINFORCED_DEEPSLATE.getDefaultState();

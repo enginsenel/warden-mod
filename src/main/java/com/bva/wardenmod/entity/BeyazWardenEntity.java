@@ -7,6 +7,7 @@ import net.minecraft.entity.ai.brain.MemoryModuleType;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.WardenEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Unit;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
@@ -32,24 +33,19 @@ public class BeyazWardenEntity extends WardenEntity {
 	}
 
 	@Override
-	protected void mobTick() {
-		super.mobTick();
+	protected void mobTick(ServerWorld world) {
+		super.mobTick(world);
 		// Toprağa gömülüp kaybolmasın
 		this.getBrain().remember(MemoryModuleType.DIG_COOLDOWN, Unit.INSTANCE, 1200L);
 		// Normal warden'ın verdiği Karanlık efektini kaldır
 		if ((this.age + this.getId()) % 120 == 0) {
-			for (PlayerEntity player : this.getWorld().getEntitiesByClass(PlayerEntity.class,
+			for (PlayerEntity player : world.getEntitiesByClass(PlayerEntity.class,
 					this.getBoundingBox().expand(24), p -> true)) {
 				if (player.hasStatusEffect(StatusEffects.DARKNESS)) {
 					player.removeStatusEffect(StatusEffects.DARKNESS);
 				}
 			}
 		}
-	}
-
-	// Barışçıl zorlukta da silinmesin
-	public boolean isDisallowedInPeaceful() {
-		return false;
 	}
 
 	// Oyuncu uzaklaşınca yok olabilsin (dünya dolmasın)

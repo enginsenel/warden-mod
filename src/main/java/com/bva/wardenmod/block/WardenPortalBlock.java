@@ -6,6 +6,7 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.ShapeContext;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityCollisionHandler;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.state.StateManager;
@@ -17,7 +18,8 @@ import net.minecraft.util.math.random.Random;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
-import net.minecraft.world.WorldAccess;
+import net.minecraft.world.WorldView;
+import net.minecraft.world.tick.ScheduledTickView;
 
 /** Mavi Warden Portalı bloğu. İçine giren oyuncuyu BVA Diyarı'na (ya da geri) ışınlar. */
 public class WardenPortalBlock extends Block {
@@ -35,13 +37,15 @@ public class WardenPortalBlock extends Block {
 		builder.add(AXIS);
 	}
 
-	public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
+	@Override
+	protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
 		return state.get(AXIS) == Direction.Axis.Z ? Z_SHAPE : X_SHAPE;
 	}
 
 	/** Çerçeve kırılırsa portal da kaybolur. */
-	public BlockState getStateForNeighborUpdate(BlockState state, Direction direction, BlockState neighborState,
-			WorldAccess world, BlockPos pos, BlockPos neighborPos) {
+	@Override
+	protected BlockState getStateForNeighborUpdate(BlockState state, WorldView world, ScheduledTickView tickView,
+			BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, Random random) {
 		Direction.Axis axis = state.get(AXIS);
 		boolean inPlane = direction.getAxis() == axis || direction.getAxis() == Direction.Axis.Y;
 		if (inPlane && !neighborState.isOf(this) && !PortalHelper.isFrame(neighborState)) {
@@ -50,12 +54,15 @@ public class WardenPortalBlock extends Block {
 		return state;
 	}
 
-	public void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity) {
-		if (!world.isClient && entity instanceof ServerPlayerEntity player) {
+	@Override
+	protected void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity,
+			EntityCollisionHandler handler) {
+		if (!world.isClient() && entity instanceof ServerPlayerEntity player) {
 			PortalHelper.requestTeleport(player);
 		}
 	}
 
+	@Override
 	public void randomDisplayTick(BlockState state, World world, BlockPos pos, Random random) {
 		if (random.nextInt(3) == 0) {
 			world.addParticle(ParticleTypes.SCULK_SOUL,

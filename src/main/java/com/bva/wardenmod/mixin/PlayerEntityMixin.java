@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class PlayerEntityMixin {
 	private boolean wardenmod$capaAktif() {
 		PlayerEntity self = (PlayerEntity) (Object) this;
-		return self.getWorld().getRegistryKey().equals(PortalHelper.BVA_DIYARI)
+		return self.getEntityWorld().getRegistryKey().equals(PortalHelper.BVA_DIYARI)
 				&& self.getMainHandStack().isOf(ModItems.WARDEN_CAPASI);
 	}
 

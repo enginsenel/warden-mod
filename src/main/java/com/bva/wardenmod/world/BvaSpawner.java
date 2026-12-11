@@ -9,6 +9,7 @@ import com.bva.wardenmod.entity.WardenRuhuEntity;
 import java.util.List;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -106,7 +107,7 @@ public final class BvaSpawner {
 
 	private static void spawn(ServerWorld world, EntityType<? extends MobEntity> type, BlockPos pos, Random random) {
 		int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ());
-		MobEntity mob = type.create(world);
+		MobEntity mob = type.create(world, SpawnReason.MOB_SUMMONED);
 		if (mob == null) {
 			return;
 		}

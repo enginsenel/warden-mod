@@ -1,6 +1,7 @@
 package com.bva.wardenmod.entity;
 
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.passive.CowEntity;
 import net.minecraft.entity.passive.PassiveEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -13,6 +14,6 @@ public class WardenInekEntity extends CowEntity {
 	}
 
 	public WardenInekEntity createChild(ServerWorld world, PassiveEntity entity) {
-		return ModEntities.WARDEN_INEK.create(world);
+		return ModEntities.WARDEN_INEK.create(world, SpawnReason.BREEDING);
 	}
 }

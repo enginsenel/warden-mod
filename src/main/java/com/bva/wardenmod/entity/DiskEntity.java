@@ -8,6 +8,8 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.thrown.ThrownItemEntity;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.world.World;
@@ -18,8 +20,8 @@ public class DiskEntity extends ThrownItemEntity {
 		super(type, world);
 	}
 
-	public DiskEntity(World world, LivingEntity owner) {
-		super(ModEntities.DISK, owner, world);
+	public DiskEntity(World world, LivingEntity owner, ItemStack stack) {
+		super(ModEntities.DISK, owner, world, stack);
 	}
 
 	@Override
@@ -28,7 +30,7 @@ public class DiskEntity extends ThrownItemEntity {
 	}
 
 	// Diskler daha düz uçsun
-	public double getGravity() {
+	protected double getGravity() {
 		return 0.012;
 	}
 
@@ -41,21 +43,23 @@ public class DiskEntity extends ThrownItemEntity {
 		super.onEntityHit(hit);
 		Entity hedef = hit.getEntity();
 		DiskItem d = disk();
-		hedef.damage(this.getDamageSources().thrown(this, this.getOwner()), d.hasar);
-		if (d.yakar) {
-			hedef.setOnFireFor(4);
+		if (this.getEntityWorld() instanceof ServerWorld sw) {
+			hedef.damage(sw, this.getDamageSources().thrown(this, this.getOwner()), d.hasar);
+			if (d.yakar) {
+				hedef.setOnFireFor(4);
+			}
 		}
 	}
 
 	@Override
 	protected void onCollision(HitResult hit) {
 		super.onCollision(hit);
-		if (!this.getWorld().isClient) {
+		if (this.getEntityWorld() instanceof ServerWorld sw) {
 			boolean yaratici = this.getOwner() instanceof PlayerEntity p && p.getAbilities().creativeMode;
 			if (!yaratici) {
-				this.dropStack(this.getStack().copyWithCount(1));
+				this.dropStack(sw, this.getStack().copyWithCount(1));
 			}
-			this.getWorld().sendEntityStatus(this, (byte) 3);
+			sw.sendEntityStatus(this, (byte) 3);
 			this.discard();
 		}
 	}

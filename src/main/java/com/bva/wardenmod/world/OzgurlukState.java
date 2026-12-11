@@ -1,9 +1,10 @@
 package com.bva.wardenmod.world;
 
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.registry.RegistryWrapper;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.PersistentState;
+import net.minecraft.world.PersistentStateType;
 
 /** BVA Diyarı'nda kaç ruhun özgür bırakıldığını dünyaya kaydeder. */
 public class OzgurlukState extends PersistentState {
@@ -12,23 +13,23 @@ public class OzgurlukState extends PersistentState {
 	public int ozgurRuhlar = 0;
 	public boolean diyarOzgur = false;
 
-	public static OzgurlukState fromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup lookup) {
-		OzgurlukState state = new OzgurlukState();
-		state.ozgurRuhlar = nbt.getInt("ozgurRuhlar");
-		state.diyarOzgur = nbt.getBoolean("diyarOzgur");
-		return state;
+	public OzgurlukState() {
 	}
 
-	@Override
-	public NbtCompound writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup lookup) {
-		nbt.putInt("ozgurRuhlar", ozgurRuhlar);
-		nbt.putBoolean("diyarOzgur", diyarOzgur);
-		return nbt;
+	private OzgurlukState(int ozgurRuhlar, boolean diyarOzgur) {
+		this.ozgurRuhlar = ozgurRuhlar;
+		this.diyarOzgur = diyarOzgur;
 	}
+
+	private static final Codec<OzgurlukState> CODEC = RecordCodecBuilder.create(i -> i.group(
+			Codec.INT.optionalFieldOf("ozgurRuhlar", 0).forGetter(s -> s.ozgurRuhlar),
+			Codec.BOOL.optionalFieldOf("diyarOzgur", false).forGetter(s -> s.diyarOzgur)
+	).apply(i, OzgurlukState::new));
+
+	private static final PersistentStateType<OzgurlukState> TYPE =
+			new PersistentStateType<>("wardenmod_ozgurluk", OzgurlukState::new, CODEC, null);
 
 	public static OzgurlukState get(ServerWorld bvaWorld) {
-		return bvaWorld.getPersistentStateManager().getOrCreate(
-				new PersistentState.Type<>(OzgurlukState::new, OzgurlukState::fromNbt, null),
-				"wardenmod_ozgurluk");
+		return bvaWorld.getPersistentStateManager().getOrCreate(TYPE);
 	}
 }

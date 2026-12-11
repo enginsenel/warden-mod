@@ -33,7 +33,7 @@ public class WardenOzuItem extends Item {
 			return ActionResult.PASS;
 		}
 
-		if (!world.isClient) {
+		if (!world.isClient()) {
 			PortalHelper.fillPortal(world, area);
 			world.playSound(null, start, SoundEvents.ENTITY_WARDEN_SONIC_BOOM, SoundCategory.BLOCKS, 1.0f, 1.0f);
 			PlayerEntity player = context.getPlayer();
@@ -41,6 +41,6 @@ public class WardenOzuItem extends Item {
 				context.getStack().decrement(1);
 			}
 		}
-		return ActionResult.success(world.isClient);
+		return ActionResult.SUCCESS;
 	}
 }

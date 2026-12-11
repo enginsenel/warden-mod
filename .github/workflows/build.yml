@@ -34,6 +34,17 @@ jobs:
           CP=$(cat build/cp.txt)
           while read c; do echo "##### $c"; javap -cp "$CP" -p "$c" 2>&1 || true; done < ci/classes.txt > out/javap.txt
           for j in $(echo $CP | tr ':' ' '); do case "$j" in *minecraft*|*fabric-api*|*fabric-*) unzip -Z1 "$j" 2>/dev/null | grep '\.class$' | grep -v '\$[0-9]' ;; esac; done | sort -u > out/classlist.txt
+      - name: Sunucu testi
+        if: steps.derle.outcome == 'success'
+        continue-on-error: true
+        run: |
+          mkdir -p run out && echo eula=true > run/eula.txt
+          printf 'online-mode=false\n' > run/server.properties
+          touch server.log
+          ( while ! grep -q 'Done (' server.log; do sleep 2; if grep -qE 'Exception in server tick loop|Failed to start the minecraft server|BUILD FAILED' server.log; then break; fi; done
+            sleep 3; echo "execute in wardenmod:bva_diyari run forceload add 0 0 32 32"; sleep 25; echo "stop"; sleep 30 ) \
+            | timeout 600 gradle runServer --no-daemon --console=plain --args=nogui > server.log 2>&1 || true
+          cp server.log out/server.log
       - name: Kaydı ci-log dalına yaz
         if: always()
         run: |

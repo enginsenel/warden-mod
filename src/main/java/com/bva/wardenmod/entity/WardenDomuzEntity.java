@@ -1,6 +1,7 @@
 package com.bva.wardenmod.entity;
 
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.passive.PassiveEntity;
 import net.minecraft.entity.passive.PigEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -13,6 +14,6 @@ public class WardenDomuzEntity extends PigEntity {
 	}
 
 	public WardenDomuzEntity createChild(ServerWorld world, PassiveEntity entity) {
-		return ModEntities.WARDEN_DOMUZ.create(world);
+		return ModEntities.WARDEN_DOMUZ.create(world, SpawnReason.BREEDING);
 	}
 }
