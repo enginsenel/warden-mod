@@ -1,4 +1,4 @@
-# Warden Modu – BVA Diyarı (Minecraft Java 1.21.1, Fabric)
+# Warden Modu – BVA Diyarı (Minecraft Java 1.21.9, Fabric)
 
 ## İçerik
 - **Warden Özü**: Sadece Warden'dan düşer (1–3 adet, Yağma büyüsüyle daha fazla).
@@ -104,8 +104,8 @@ Bilgisayarında Java 21 ve Gradle varsa, bu klasörde `gradle build` komutunu da
 Bu durumda .jar dosyası `build/libs/` klasörüne çıkar.
 
 ## Kurulum
-1. **Fabric Loader**'ı Minecraft **1.21.1** için kur (fabricmc.net).
-2. **Fabric API** (1.21.1 sürümü) dosyasını indir.
+1. **Fabric Loader**'ı Minecraft **1.21.9** (Loader 0.17 veya üstü) için kur (fabricmc.net).
+2. **Fabric API** (0.134.1+1.21.9 ya da daha yeni bir 1.21.9 sürümü) dosyasını indir.
 3. Fabric API'yi ve bu modun `.jar` dosyasını `.minecraft/mods` klasörüne at.
 4. Minecraft'ı Fabric profiliyle aç.
 
