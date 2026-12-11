@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,10 +18,37 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.10"
+          gradle-version: "8.14.3"
       - name: Derle
-        run: gradle build --no-daemon
+        id: derle
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          gradle build --no-daemon 2>&1 | tee build.log
+      - name: API dökümü
+        if: hashFiles('ci/classes.txt') != ''
+        continue-on-error: true
+        run: |
+          mkdir -p out
+          gradle dumpCp --no-daemon -q
+          CP=$(cat build/cp.txt)
+          while read c; do echo "##### $c"; javap -cp "$CP" -p "$c" 2>&1; done < ci/classes.txt > out/javap.txt
+          for j in $(echo $CP | tr ':' ' '); do case "$j" in *minecraft*|*fabric-api*|*fabric-*) unzip -Z1 "$j" 2>/dev/null | grep '\.class$' | grep -v '\$[0-9]' ;; esac; done | sort -u > out/classlist.txt
+      - name: Kaydı ci-log dalına yaz
+        if: always()
+        run: |
+          mkdir -p out; cp build.log out/ 2>/dev/null || true
+          echo "${{ steps.derle.outcome }}" > out/sonuc.txt
+          cd out
+          git init -q -b ci-log
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add -A; git commit -q -m "log ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ci-log
       - uses: actions/upload-artifact@v4
+        if: steps.derle.outcome == 'success'
         with:
           name: warden-mod-jar
           path: build/libs/*.jar
+      - name: Sonuç
+        if: steps.derle.outcome != 'success'
+        run: exit 1
