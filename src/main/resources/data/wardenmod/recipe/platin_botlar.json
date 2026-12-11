@@ -6,9 +6,7 @@
     "P P"
   ],
   "key": {
-    "P": {
-      "item": "wardenmod:platin_kulcesi"
-    }
+    "P": "wardenmod:platin_kulcesi"
   },
   "result": {
     "id": "wardenmod:platin_botlar",

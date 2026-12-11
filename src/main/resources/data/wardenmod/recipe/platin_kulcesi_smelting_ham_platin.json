@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": {
-    "item": "wardenmod:ham_platin"
-  },
+  "ingredient": "wardenmod:ham_platin",
   "result": {
     "id": "wardenmod:platin_kulcesi"
   },

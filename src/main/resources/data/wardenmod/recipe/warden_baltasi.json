@@ -7,12 +7,8 @@
     " S"
   ],
   "key": {
-    "E": {
-      "item": "wardenmod:warden_ozu"
-    },
-    "S": {
-      "item": "minecraft:stick"
-    }
+    "E": "wardenmod:warden_ozu",
+    "S": "minecraft:stick"
   },
   "result": {
     "id": "wardenmod:warden_baltasi",

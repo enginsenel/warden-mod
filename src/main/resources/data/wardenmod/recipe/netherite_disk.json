@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "combat",
   "ingredients": [
-    {
-      "item": "wardenmod:elmas_disk"
-    },
-    {
-      "item": "wardenmod:elmas_disk"
-    },
-    {
-      "item": "wardenmod:elmas_disk"
-    },
-    {
-      "item": "wardenmod:elmas_disk"
-    },
-    {
-      "item": "minecraft:netherite_ingot"
-    }
+    "wardenmod:elmas_disk",
+    "wardenmod:elmas_disk",
+    "wardenmod:elmas_disk",
+    "wardenmod:elmas_disk",
+    "minecraft:netherite_ingot"
   ],
   "result": {
     "id": "wardenmod:netherite_disk",

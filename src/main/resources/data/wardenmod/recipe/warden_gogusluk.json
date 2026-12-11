@@ -7,9 +7,7 @@
     "EEE"
   ],
   "key": {
-    "E": {
-      "item": "wardenmod:warden_ozu"
-    }
+    "E": "wardenmod:warden_ozu"
   },
   "result": {
     "id": "wardenmod:warden_gogusluk",

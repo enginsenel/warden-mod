@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "item": "wardenmod:derin_platin_cevheri"
-  },
+  "ingredient": "wardenmod:derin_platin_cevheri",
   "result": {
     "id": "wardenmod:platin_kulcesi"
   },

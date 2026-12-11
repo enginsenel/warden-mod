@@ -1,0 +1,6 @@
+{
+  "layers": {
+    "humanoid": [{"texture": "wardenmod:platin"}],
+    "humanoid_leggings": [{"texture": "wardenmod:platin"}]
+  }
+}

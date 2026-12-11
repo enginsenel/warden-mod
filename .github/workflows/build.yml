@@ -32,7 +32,7 @@ jobs:
           mkdir -p out
           gradle dumpCp --no-daemon -q
           CP=$(cat build/cp.txt)
-          while read c; do echo "##### $c"; javap -cp "$CP" -p "$c" 2>&1; done < ci/classes.txt > out/javap.txt
+          while read c; do echo "##### $c"; javap -cp "$CP" -p "$c" 2>&1 || true; done < ci/classes.txt > out/javap.txt
           for j in $(echo $CP | tr ':' ' '); do case "$j" in *minecraft*|*fabric-api*|*fabric-*) unzip -Z1 "$j" 2>/dev/null | grep '\.class$' | grep -v '\$[0-9]' ;; esac; done | sort -u > out/classlist.txt
       - name: Kaydı ci-log dalına yaz
         if: always()
