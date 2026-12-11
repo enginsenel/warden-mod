@@ -37,13 +37,14 @@ jobs:
       - name: Sunucu testi
         if: steps.derle.outcome == 'success'
         continue-on-error: true
+        timeout-minutes: 10
         run: |
           mkdir -p run out && echo eula=true > run/eula.txt
           printf 'online-mode=false\n' > run/server.properties
           touch server.log
-          ( while ! grep -q 'Done (' server.log; do sleep 2; if grep -qE 'Exception in server tick loop|Failed to start the minecraft server|BUILD FAILED' server.log; then break; fi; done
-            sleep 3; echo "execute in wardenmod:bva_diyari run forceload add 0 0 32 32"; sleep 25; echo "stop"; sleep 30 ) \
-            | timeout 600 gradle runServer --no-daemon --console=plain --args=nogui > server.log 2>&1 || true
+          ( for i in $(seq 1 150); do grep -q 'Done (' server.log && break; sleep 2; done
+            sleep 3; echo "execute in wardenmod:bva_diyari run forceload add 0 0 32 32"; sleep 25; echo "stop"; sleep 20 ) \
+            | timeout 480 gradle runServer --no-daemon --console=plain --args=nogui > server.log 2>&1 || true
           cp server.log out/server.log
       - name: Kaydı ci-log dalına yaz
         if: always()
