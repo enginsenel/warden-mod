@@ -5,6 +5,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.projectile.PersistentProjectileEntity;
 import net.minecraft.entity.projectile.ProjectileEntity;
 import net.minecraft.item.ArrowItem;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Position;
@@ -13,7 +14,7 @@ import org.jetbrains.annotations.Nullable;
 
 /** Yay ve arbaletle atılabilen Warden Oku. */
 public class WardenOkuItem extends ArrowItem {
-	public WardenOkuItem(Settings settings) {
+	public WardenOkuItem(Item.Settings settings) {
 		super(settings);
 	}
 
