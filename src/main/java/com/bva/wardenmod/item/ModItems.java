@@ -7,6 +7,7 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.item.AxeItem;
 import net.minecraft.item.HoeItem;
 import net.minecraft.item.Item;
+import net.minecraft.item.ShovelItem;
 import net.minecraft.item.SpawnEggItem;
 import net.minecraft.item.ToolMaterial;
 import net.minecraft.item.equipment.ArmorMaterial;
@@ -53,6 +54,23 @@ public final class ModItems {
 	public static final Item PLATIN_GOGUSLUK = armor("platin_gogusluk", ModArmorMaterials.PLATIN, EquipmentType.CHESTPLATE, false);
 	public static final Item PLATIN_PANTOLON = armor("platin_pantolon", ModArmorMaterials.PLATIN, EquipmentType.LEGGINGS, false);
 	public static final Item PLATIN_BOTLAR = armor("platin_botlar", ModArmorMaterials.PLATIN, EquipmentType.BOOTS, false);
+
+	// Warden Oku: yay/arbaletle atılır, Karanlık verir
+	public static final Item WARDEN_OKU = register("warden_oku", WardenOkuItem::new, new Item.Settings());
+
+	// Mavi Kuvars (BVA Diyarı'na özel maden) ve aletleri
+	private static final ToolMaterial K = ModToolMaterial.MAVI_KUVARS;
+	public static final Item MAVI_KUVARS = register("mavi_kuvars", Item::new, new Item.Settings());
+	public static final Item MAVI_KUVARS_KILICI = register("mavi_kuvars_kilici", Item::new,
+			new Item.Settings().sword(K, 3.0f, -2.4f));
+	public static final Item MAVI_KUVARS_KAZMASI = register("mavi_kuvars_kazmasi", Item::new,
+			new Item.Settings().pickaxe(K, 1.0f, -2.8f));
+	public static final Item MAVI_KUVARS_BALTASI = register("mavi_kuvars_baltasi", s -> new AxeItem(K, 5.0f, -3.0f, s),
+			new Item.Settings());
+	public static final Item MAVI_KUVARS_KUREGI = register("mavi_kuvars_kuregi", s -> new ShovelItem(K, 1.5f, -3.0f, s),
+			new Item.Settings());
+	public static final Item MAVI_KUVARS_CAPASI = register("mavi_kuvars_capasi", s -> new HoeItem(K, -3.5f, 0.0f, s),
+			new Item.Settings());
 
 	public static final Item BEYAZ_WARDEN_SPAWN_EGG = egg("beyaz_warden_spawn_egg", ModEntities.BEYAZ_WARDEN);
 	public static final Item WARDEN_KOYUN_SPAWN_EGG = egg("warden_koyun_spawn_egg", ModEntities.WARDEN_KOYUN);

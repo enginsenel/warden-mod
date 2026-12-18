@@ -33,6 +33,13 @@ public final class ModEntities {
 					.maxTrackingRange(4)
 					.trackingTickInterval(10));
 
+	public static final EntityType<WardenOkuEntity> WARDEN_OKU = register("warden_oku",
+			EntityType.Builder.<WardenOkuEntity>create(WardenOkuEntity::new, SpawnGroup.MISC)
+					.dimensions(0.5f, 0.5f)
+					.eyeHeight(0.13f)
+					.maxTrackingRange(4)
+					.trackingTickInterval(20));
+
 	public static final EntityType<WardenKoyunEntity> WARDEN_KOYUN = register("warden_koyun",
 			EntityType.Builder.create(WardenKoyunEntity::new, SpawnGroup.CREATURE)
 					.dimensions(0.9f, 1.3f).maxTrackingRange(10));

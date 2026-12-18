@@ -36,5 +36,14 @@
   "entity.wardenmod.warden_domuz": "Warden Domuz",
   "item.wardenmod.warden_koyun_spawn_egg": "Warden Koyun Çağırma Yumurtası",
   "item.wardenmod.warden_inek_spawn_egg": "Warden İnek Çağırma Yumurtası",
-  "item.wardenmod.warden_domuz_spawn_egg": "Warden Domuz Çağırma Yumurtası"
+  "item.wardenmod.warden_domuz_spawn_egg": "Warden Domuz Çağırma Yumurtası",
+  "block.wardenmod.mavi_kuvars_cevheri": "Mavi Kuvars Cevheri",
+  "item.wardenmod.mavi_kuvars": "Mavi Kuvars",
+  "item.wardenmod.mavi_kuvars_kilici": "Mavi Kuvars Kılıcı",
+  "item.wardenmod.mavi_kuvars_kazmasi": "Mavi Kuvars Kazması",
+  "item.wardenmod.mavi_kuvars_baltasi": "Mavi Kuvars Baltası",
+  "item.wardenmod.mavi_kuvars_kuregi": "Mavi Kuvars Küreği",
+  "item.wardenmod.mavi_kuvars_capasi": "Mavi Kuvars Çapası",
+  "item.wardenmod.warden_oku": "Warden Oku",
+  "entity.wardenmod.warden_oku": "Warden Oku"
 }

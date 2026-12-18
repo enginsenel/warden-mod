@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "wardenmod:warden_capasi"
+    "wardenmod:warden_capasi",
+    "wardenmod:mavi_kuvars_capasi"
   ]
 }

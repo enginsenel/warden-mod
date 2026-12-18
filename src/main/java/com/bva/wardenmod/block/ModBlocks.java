@@ -47,6 +47,15 @@ public final class ModBlocks {
 					.requiresTool()
 					.sounds(BlockSoundGroup.DEEPSLATE));
 
+	// Sadece BVA Diyarı'nda oluşan, hafif parlayan Mavi Kuvars cevheri
+	public static final Block MAVI_KUVARS_CEVHERI = registerWithItem("mavi_kuvars_cevheri",
+			s -> new ExperienceDroppingBlock(UniformIntProvider.create(3, 7), s), AbstractBlock.Settings.create()
+					.mapColor(MapColor.LIGHT_BLUE)
+					.strength(4.0f, 4.0f)
+					.luminance(state -> 4)
+					.requiresTool()
+					.sounds(BlockSoundGroup.AMETHYST_BLOCK));
+
 	public static final Block WARDEN_PORTALI = register("warden_portali", WardenPortalBlock::new,
 			AbstractBlock.Settings.create()
 					.mapColor(MapColor.LIGHT_BLUE)

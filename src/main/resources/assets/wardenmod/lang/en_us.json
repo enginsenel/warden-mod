@@ -36,5 +36,14 @@
   "entity.wardenmod.warden_domuz": "Warden Pig",
   "item.wardenmod.warden_koyun_spawn_egg": "Warden Sheep Spawn Egg",
   "item.wardenmod.warden_inek_spawn_egg": "Warden Cow Spawn Egg",
-  "item.wardenmod.warden_domuz_spawn_egg": "Warden Pig Spawn Egg"
+  "item.wardenmod.warden_domuz_spawn_egg": "Warden Pig Spawn Egg",
+  "block.wardenmod.mavi_kuvars_cevheri": "Blue Quartz Ore",
+  "item.wardenmod.mavi_kuvars": "Blue Quartz",
+  "item.wardenmod.mavi_kuvars_kilici": "Blue Quartz Sword",
+  "item.wardenmod.mavi_kuvars_kazmasi": "Blue Quartz Pickaxe",
+  "item.wardenmod.mavi_kuvars_baltasi": "Blue Quartz Axe",
+  "item.wardenmod.mavi_kuvars_kuregi": "Blue Quartz Shovel",
+  "item.wardenmod.mavi_kuvars_capasi": "Blue Quartz Hoe",
+  "item.wardenmod.warden_oku": "Warden Arrow",
+  "entity.wardenmod.warden_oku": "Warden Arrow"
 }

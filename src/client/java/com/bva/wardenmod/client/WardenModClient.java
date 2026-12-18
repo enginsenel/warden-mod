@@ -24,6 +24,7 @@ public class WardenModClient implements ClientModInitializer {
 		EntityRendererRegistry.<PigEntity>register(ModEntities.WARDEN_DOMUZ, WardenHayvanRenderers.Domuz::new);
 		EntityRendererRegistry.<SheepEntity>register(ModEntities.WARDEN_KOYUN, WardenHayvanRenderers.Koyun::new);
 		EntityRendererRegistry.register(ModEntities.DISK, FlyingItemEntityRenderer::new);
+		EntityRendererRegistry.register(ModEntities.WARDEN_OKU, WardenOkuRenderer::new);
 		BlockRenderLayerMap.putBlock(ModBlocks.WARDEN_PORTALI, BlockRenderLayer.TRANSLUCENT);
 	}
 }

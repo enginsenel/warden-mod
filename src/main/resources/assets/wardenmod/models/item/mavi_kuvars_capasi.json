@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "wardenmod:item/mavi_kuvars_capasi"
+  }
+}

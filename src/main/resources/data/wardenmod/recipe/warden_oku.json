@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "AAA",
+    "AOA",
+    "AAA"
+  ],
+  "key": {
+    "A": "minecraft:arrow",
+    "O": "wardenmod:warden_ozu"
+  },
+  "result": {
+    "id": "wardenmod:warden_oku",
+    "count": 8
+  }
+}

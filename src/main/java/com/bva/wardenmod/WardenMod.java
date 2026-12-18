@@ -67,6 +67,14 @@ public class WardenMod implements ModInitializer {
 					entries.add(ModItems.PLATIN_GOGUSLUK);
 					entries.add(ModItems.PLATIN_PANTOLON);
 					entries.add(ModItems.PLATIN_BOTLAR);
+					entries.add(ModItems.WARDEN_OKU);
+					entries.add(ModBlocks.MAVI_KUVARS_CEVHERI);
+					entries.add(ModItems.MAVI_KUVARS);
+					entries.add(ModItems.MAVI_KUVARS_KILICI);
+					entries.add(ModItems.MAVI_KUVARS_KAZMASI);
+					entries.add(ModItems.MAVI_KUVARS_BALTASI);
+					entries.add(ModItems.MAVI_KUVARS_KUREGI);
+					entries.add(ModItems.MAVI_KUVARS_CAPASI);
 					entries.add(ModItems.BEYAZ_WARDEN_SPAWN_EGG);
 					entries.add(ModItems.WARDEN_KOYUN_SPAWN_EGG);
 					entries.add(ModItems.WARDEN_INEK_SPAWN_EGG);

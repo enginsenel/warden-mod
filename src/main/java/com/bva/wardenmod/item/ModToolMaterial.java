@@ -21,6 +21,11 @@ public final class ModToolMaterial {
 	public static final ToolMaterial PLATIN = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL,
 			1800, 8.5f, 5.0f, 18, PLATIN_TAMIR);
 
+	// Mavi Kuvars: sadece BVA Diyarı'nda çıkar. Elmas seviyesinde, daha hızlı ve dayanıklı.
+	public static final TagKey<Item> KUVARS_TAMIR = TagKey.of(RegistryKeys.ITEM, WardenMod.id("kuvars_tamir"));
+	public static final ToolMaterial MAVI_KUVARS = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL,
+			1600, 9.5f, 3.5f, 22, KUVARS_TAMIR);
+
 	private ModToolMaterial() {
 	}
 }
