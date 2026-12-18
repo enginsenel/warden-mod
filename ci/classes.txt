@@ -1,0 +1,11 @@
+net.minecraft.entity.projectile.PersistentProjectileEntity
+net.minecraft.entity.projectile.ArrowEntity
+net.minecraft.item.ArrowItem
+net.minecraft.client.render.entity.ProjectileEntityRenderer
+net.minecraft.client.render.entity.ArrowEntityRenderer
+net.minecraft.client.render.entity.state.ProjectileEntityRenderState
+net.minecraft.item.ShovelItem
+net.minecraft.item.ProjectileItem
+net.minecraft.registry.tag.ItemTags
+net.minecraft.entity.projectile.SpectralArrowEntity
+net.minecraft.client.render.entity.SpectralArrowEntityRenderer
