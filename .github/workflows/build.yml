@@ -1,5 +1,4 @@
-name: Modu Derle (.jar)
-
+name: Build Titan Golem 1.21.9
 on:
   push:
   workflow_dispatch:
@@ -15,10 +14,10 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.10"
-      - name: Derle
+          gradle-version: "8.14.2"
+      - name: Build
         run: gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: warden-mod-jar
+          name: titan-golem-fabric-1.21.9
           path: build/libs/*.jar
