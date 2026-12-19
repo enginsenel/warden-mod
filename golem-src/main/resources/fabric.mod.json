@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "titangolem",
+  "version": "${version}",
+  "name": "Titan Golem",
+  "description": "Minecraft 1.21.9 Fabric için güçlü Titan Golem modu.",
+  "authors": ["BVA"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.bva.titangolem.TitanGolemMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.2",
+    "minecraft": "~1.21.9",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
