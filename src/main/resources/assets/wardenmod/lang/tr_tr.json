@@ -45,5 +45,11 @@
   "item.wardenmod.mavi_kuvars_kuregi": "Mavi Kuvars Küreği",
   "item.wardenmod.mavi_kuvars_capasi": "Mavi Kuvars Çapası",
   "item.wardenmod.warden_oku": "Warden Oku",
-  "entity.wardenmod.warden_oku": "Warden Oku"
+  "entity.wardenmod.warden_oku": "Warden Oku",
+  "item.wardenmod.mavi_kuvars_disk": "Mavi Kuvars Disk",
+  "entity.wardenmod.kirmizi_warden": "Kırmızı Warden",
+  "entity.wardenmod.warden_golem": "Warden Golem",
+  "item.wardenmod.warden_golem_cekirdegi": "Warden Golem Çekirdeği",
+  "item.wardenmod.kirmizi_warden_spawn_egg": "Kırmızı Warden Çağırma Yumurtası",
+  "item.wardenmod.warden_golem_spawn_egg": "Warden Golem Çağırma Yumurtası"
 }

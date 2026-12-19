@@ -1,6 +1,7 @@
 package com.bva.wardenmod.world;
 
 import com.bva.wardenmod.entity.BeyazWardenEntity;
+import com.bva.wardenmod.entity.KirmiziWardenEntity;
 import com.bva.wardenmod.entity.ModEntities;
 import com.bva.wardenmod.entity.WardenDomuzEntity;
 import com.bva.wardenmod.entity.WardenInekEntity;
@@ -41,6 +42,15 @@ public final class BvaSpawner {
 				BlockPos pos = zeminBul(world, player, random, false);
 				if (pos != null) {
 					spawn(world, ModEntities.BEYAZ_WARDEN, pos, random);
+				}
+			}
+
+			// Nadiren bir Kırmızı Warden ortaya çıkar (oyuncu başına en fazla 1)
+			if (random.nextInt(10) == 0 && world.getEntitiesByClass(KirmiziWardenEntity.class,
+					player.getBoundingBox().expand(64), e -> true).isEmpty()) {
+				BlockPos pos = zeminBul(world, player, random, false);
+				if (pos != null) {
+					spawn(world, ModEntities.KIRMIZI_WARDEN, pos, random);
 				}
 			}
 

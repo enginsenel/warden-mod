@@ -58,6 +58,7 @@ public class WardenMod implements ModInitializer {
 					entries.add(ModItems.DEMIR_DISK);
 					entries.add(ModItems.ELMAS_DISK);
 					entries.add(ModItems.NETHERITE_DISK);
+					entries.add(ModItems.MAVI_KUVARS_DISK);
 					entries.add(ModBlocks.PLATIN_CEVHERI);
 					entries.add(ModBlocks.DERIN_PLATIN_CEVHERI);
 					entries.add(ModItems.HAM_PLATIN);
@@ -75,6 +76,9 @@ public class WardenMod implements ModInitializer {
 					entries.add(ModItems.MAVI_KUVARS_BALTASI);
 					entries.add(ModItems.MAVI_KUVARS_KUREGI);
 					entries.add(ModItems.MAVI_KUVARS_CAPASI);
+					entries.add(ModItems.WARDEN_GOLEM_CEKIRDEGI);
+					entries.add(ModItems.WARDEN_GOLEM_SPAWN_EGG);
+					entries.add(ModItems.KIRMIZI_WARDEN_SPAWN_EGG);
 					entries.add(ModItems.BEYAZ_WARDEN_SPAWN_EGG);
 					entries.add(ModItems.WARDEN_KOYUN_SPAWN_EGG);
 					entries.add(ModItems.WARDEN_INEK_SPAWN_EGG);

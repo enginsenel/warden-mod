@@ -43,6 +43,7 @@ public final class ModItems {
 	public static final Item DEMIR_DISK = disk("demir_disk", 6.0f, 1.6f, false);
 	public static final Item ELMAS_DISK = disk("elmas_disk", 8.0f, 1.8f, false);
 	public static final Item NETHERITE_DISK = disk("netherite_disk", 10.0f, 1.9f, true);
+	public static final Item MAVI_KUVARS_DISK = disk("mavi_kuvars_disk", 8.5f, 2.3f, false);
 
 	// Platin: dünyada cevher olarak bulunur, eritilince külçe olur
 	public static final Item HAM_PLATIN = register("ham_platin", Item::new, new Item.Settings());
@@ -72,6 +73,11 @@ public final class ModItems {
 	public static final Item MAVI_KUVARS_CAPASI = register("mavi_kuvars_capasi", s -> new HoeItem(K, -3.5f, 0.0f, s),
 			new Item.Settings());
 
+	public static final Item WARDEN_GOLEM_CEKIRDEGI = register("warden_golem_cekirdegi", WardenGolemCekirdegiItem::new,
+			new Item.Settings().maxCount(16).fireproof());
+
+	public static final Item KIRMIZI_WARDEN_SPAWN_EGG = egg("kirmizi_warden_spawn_egg", ModEntities.KIRMIZI_WARDEN);
+	public static final Item WARDEN_GOLEM_SPAWN_EGG = egg("warden_golem_spawn_egg", ModEntities.WARDEN_GOLEM);
 	public static final Item BEYAZ_WARDEN_SPAWN_EGG = egg("beyaz_warden_spawn_egg", ModEntities.BEYAZ_WARDEN);
 	public static final Item WARDEN_KOYUN_SPAWN_EGG = egg("warden_koyun_spawn_egg", ModEntities.WARDEN_KOYUN);
 	public static final Item WARDEN_INEK_SPAWN_EGG = egg("warden_inek_spawn_egg", ModEntities.WARDEN_INEK);

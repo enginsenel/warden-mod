@@ -33,6 +33,18 @@ public final class ModEntities {
 					.maxTrackingRange(4)
 					.trackingTickInterval(10));
 
+	public static final EntityType<KirmiziWardenEntity> KIRMIZI_WARDEN = register("kirmizi_warden",
+			EntityType.Builder.create(KirmiziWardenEntity::new, SpawnGroup.MONSTER)
+					.dimensions(0.9f, 2.9f)
+					.makeFireImmune()
+					.maxTrackingRange(16));
+
+	public static final EntityType<WardenGolemEntity> WARDEN_GOLEM = register("warden_golem",
+			EntityType.Builder.create(WardenGolemEntity::new, SpawnGroup.MISC)
+					.dimensions(1.4f, 2.7f)
+					.makeFireImmune()
+					.maxTrackingRange(10));
+
 	public static final EntityType<WardenOkuEntity> WARDEN_OKU = register("warden_oku",
 			EntityType.Builder.<WardenOkuEntity>create(WardenOkuEntity::new, SpawnGroup.MISC)
 					.dimensions(0.5f, 0.5f)
@@ -61,6 +73,8 @@ public final class ModEntities {
 	public static void init() {
 		FabricDefaultAttributeRegistry.register(BEYAZ_WARDEN, WardenEntity.addAttributes());
 		FabricDefaultAttributeRegistry.register(WARDEN_RUHU, WardenEntity.addAttributes());
+		FabricDefaultAttributeRegistry.register(KIRMIZI_WARDEN, KirmiziWardenEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(WARDEN_GOLEM, WardenGolemEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(WARDEN_KOYUN, SheepEntity.createSheepAttributes());
 		FabricDefaultAttributeRegistry.register(WARDEN_INEK, CowEntity.createCowAttributes());
 		FabricDefaultAttributeRegistry.register(WARDEN_DOMUZ, PigEntity.createPigAttributes());

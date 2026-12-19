@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "BBB",
+    " B "
+  ],
+  "key": {
+    "C": "minecraft:sculk_catalyst",
+    "B": "wardenmod:warden_ozu_blogu"
+  },
+  "result": {
+    "id": "wardenmod:warden_golem_cekirdegi",
+    "count": 1
+  }
+}

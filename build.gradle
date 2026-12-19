@@ -54,3 +54,48 @@ tasks.register('dumpCp') {
 		file('build/cp.txt').text = sourceSets.client.compileClasspath.files.join(':')
 	}
 }
+
+// Warden Golem dokusu: oyunun kendi demir golem dokusundan derleme sırasında sculk renklerine boyanır
+def golemDokuKlasoru = layout.buildDirectory.dir('generated/golemDokusu')
+def golemDokusu = tasks.register('wardenGolemDokusu') {
+	outputs.dir golemDokuKlasoru
+	doLast {
+		def hedef = golemDokuKlasoru.get().file('assets/wardenmod/textures/entity/warden_golem.png').asFile
+		hedef.parentFile.mkdirs()
+		def yol = 'assets/minecraft/textures/entity/iron_golem/iron_golem.png'
+		def kaynak = null
+		for (f in sourceSets.client.compileClasspath.files) {
+			if (!f.name.endsWith('.jar')) continue
+			def zip = new java.util.zip.ZipFile(f)
+			def giris = zip.getEntry(yol)
+			if (giris != null) {
+				kaynak = javax.imageio.ImageIO.read(zip.getInputStream(giris))
+				zip.close()
+				break
+			}
+			zip.close()
+		}
+		if (kaynak == null) throw new GradleException('Demir golem dokusu bulunamadı')
+		def img = new java.awt.image.BufferedImage(kaynak.width, kaynak.height, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+		for (int y = 0; y < kaynak.height; y++) {
+			for (int x = 0; x < kaynak.width; x++) {
+				int argb = kaynak.getRGB(x, y)
+				int a = (argb >>> 24) & 255
+				if (a == 0) { img.setRGB(x, y, 0); continue }
+				int r = (argb >> 16) & 255, g = (argb >> 8) & 255, b = argb & 255
+				float[] hsv = java.awt.Color.RGBtoHSB(r, g, b, null)
+				int nr, ng, nb
+				if (hsv[1] > 0.3f) {
+					// sarmaşık, çiçek ve göz gibi renkli kısımlar -> parlayan camgöbeği
+					nr = 41; ng = (int) (160 + 70 * hsv[2]); nb = (int) (175 + 70 * hsv[2])
+				} else {
+					float v = hsv[2]
+					nr = (int) (6 + 22 * v); ng = (int) (26 + 90 * v); nb = (int) (32 + 100 * v)
+				}
+				img.setRGB(x, y, (a << 24) | (nr << 16) | (ng << 8) | nb)
+			}
+		}
+		javax.imageio.ImageIO.write(img, 'png', hedef)
+	}
+}
+sourceSets.main.resources.srcDir(golemDokusu)

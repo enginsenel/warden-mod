@@ -45,5 +45,11 @@
   "item.wardenmod.mavi_kuvars_kuregi": "Blue Quartz Shovel",
   "item.wardenmod.mavi_kuvars_capasi": "Blue Quartz Hoe",
   "item.wardenmod.warden_oku": "Warden Arrow",
-  "entity.wardenmod.warden_oku": "Warden Arrow"
+  "entity.wardenmod.warden_oku": "Warden Arrow",
+  "item.wardenmod.mavi_kuvars_disk": "Blue Quartz Disc",
+  "entity.wardenmod.kirmizi_warden": "Red Warden",
+  "entity.wardenmod.warden_golem": "Warden Golem",
+  "item.wardenmod.warden_golem_cekirdegi": "Warden Golem Core",
+  "item.wardenmod.kirmizi_warden_spawn_egg": "Red Warden Spawn Egg",
+  "item.wardenmod.warden_golem_spawn_egg": "Warden Golem Spawn Egg"
 }
