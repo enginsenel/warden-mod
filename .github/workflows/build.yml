@@ -46,7 +46,7 @@ jobs:
             sleep 3; echo "execute in wardenmod:bva_diyari run forceload add 0 0 32 32"; sleep 25; echo "stop"; sleep 20 ) \
             | timeout 480 gradle runServer --no-daemon --console=plain --args=nogui > server.log 2>&1 || true
           cp server.log out/server.log
-          unzip -l build/libs/*.jar | grep -E 'warden_golem|kirmizi' > out/jar_icerik.txt || true
+          unzip -l build/libs/*.jar | grep -E 'warden_golem|kirmizi|mavi_creeper' > out/jar_icerik.txt || true
       - name: Kaydı ci-log dalına yaz
         if: always()
         run: |

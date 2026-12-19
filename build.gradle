@@ -96,6 +96,30 @@ def golemDokusu = tasks.register('wardenGolemDokusu') {
 			}
 		}
 		javax.imageio.ImageIO.write(img, 'png', hedef)
+
+		// Mavi Creeper: oyunun creeper dokusunun yeşilleri maviye çevrilir
+		def creeperYol = 'assets/minecraft/textures/entity/creeper/creeper.png'
+		def creeper = null
+		for (f in sourceSets.client.compileClasspath.files) {
+			if (!f.name.endsWith('.jar')) continue
+			def zip = new java.util.zip.ZipFile(f)
+			def giris = zip.getEntry(creeperYol)
+			if (giris != null) { creeper = javax.imageio.ImageIO.read(zip.getInputStream(giris)); zip.close(); break }
+			zip.close()
+		}
+		if (creeper == null) throw new GradleException('Creeper dokusu bulunamadı')
+		def mavi = new java.awt.image.BufferedImage(creeper.width, creeper.height, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+		for (int y = 0; y < creeper.height; y++) {
+			for (int x = 0; x < creeper.width; x++) {
+				int argb = creeper.getRGB(x, y)
+				int a = (argb >>> 24) & 255
+				int r = (argb >> 16) & 255, g = (argb >> 8) & 255, b = argb & 255
+				float[] hsv = java.awt.Color.RGBtoHSB(r, g, b, null)
+				int c = java.awt.Color.HSBtoRGB(0.6f, Math.min(1f, hsv[1] * 1.1f + 0.15f), hsv[2])
+				mavi.setRGB(x, y, (a << 24) | (c & 0xFFFFFF))
+			}
+		}
+		javax.imageio.ImageIO.write(mavi, 'png', golemDokuKlasoru.get().file('assets/wardenmod/textures/entity/mavi_creeper.png').asFile)
 	}
 }
 sourceSets.main.resources.srcDir(golemDokusu)

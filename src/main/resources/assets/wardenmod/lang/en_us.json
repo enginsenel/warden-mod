@@ -51,5 +51,7 @@
   "entity.wardenmod.warden_golem": "Warden Golem",
   "item.wardenmod.warden_golem_cekirdegi": "Warden Golem Core",
   "item.wardenmod.kirmizi_warden_spawn_egg": "Red Warden Spawn Egg",
-  "item.wardenmod.warden_golem_spawn_egg": "Warden Golem Spawn Egg"
+  "item.wardenmod.warden_golem_spawn_egg": "Warden Golem Spawn Egg",
+  "entity.wardenmod.mavi_creeper": "Blue Creeper",
+  "item.wardenmod.mavi_creeper_spawn_egg": "Blue Creeper Spawn Egg"
 }

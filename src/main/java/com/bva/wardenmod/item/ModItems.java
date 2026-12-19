@@ -76,6 +76,7 @@ public final class ModItems {
 	public static final Item WARDEN_GOLEM_CEKIRDEGI = register("warden_golem_cekirdegi", WardenGolemCekirdegiItem::new,
 			new Item.Settings().maxCount(16).fireproof());
 
+	public static final Item MAVI_CREEPER_SPAWN_EGG = egg("mavi_creeper_spawn_egg", ModEntities.MAVI_CREEPER);
 	public static final Item KIRMIZI_WARDEN_SPAWN_EGG = egg("kirmizi_warden_spawn_egg", ModEntities.KIRMIZI_WARDEN);
 	public static final Item WARDEN_GOLEM_SPAWN_EGG = egg("warden_golem_spawn_egg", ModEntities.WARDEN_GOLEM);
 	public static final Item BEYAZ_WARDEN_SPAWN_EGG = egg("beyaz_warden_spawn_egg", ModEntities.BEYAZ_WARDEN);

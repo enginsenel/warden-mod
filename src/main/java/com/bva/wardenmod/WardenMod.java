@@ -79,6 +79,7 @@ public class WardenMod implements ModInitializer {
 					entries.add(ModItems.WARDEN_GOLEM_CEKIRDEGI);
 					entries.add(ModItems.WARDEN_GOLEM_SPAWN_EGG);
 					entries.add(ModItems.KIRMIZI_WARDEN_SPAWN_EGG);
+					entries.add(ModItems.MAVI_CREEPER_SPAWN_EGG);
 					entries.add(ModItems.BEYAZ_WARDEN_SPAWN_EGG);
 					entries.add(ModItems.WARDEN_KOYUN_SPAWN_EGG);
 					entries.add(ModItems.WARDEN_INEK_SPAWN_EGG);

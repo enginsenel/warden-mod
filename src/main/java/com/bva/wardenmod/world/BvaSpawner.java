@@ -2,6 +2,7 @@ package com.bva.wardenmod.world;
 
 import com.bva.wardenmod.entity.BeyazWardenEntity;
 import com.bva.wardenmod.entity.KirmiziWardenEntity;
+import com.bva.wardenmod.entity.MaviCreeperEntity;
 import com.bva.wardenmod.entity.ModEntities;
 import com.bva.wardenmod.entity.WardenDomuzEntity;
 import com.bva.wardenmod.entity.WardenInekEntity;
@@ -51,6 +52,15 @@ public final class BvaSpawner {
 				BlockPos pos = zeminBul(world, player, random, false);
 				if (pos != null) {
 					spawn(world, ModEntities.KIRMIZI_WARDEN, pos, random);
+				}
+			}
+
+			// Mavi Creeper'lar (oyuncu başına en fazla 2)
+			if (random.nextInt(3) == 0 && world.getEntitiesByClass(MaviCreeperEntity.class,
+					player.getBoundingBox().expand(48), e -> true).size() < 2) {
+				BlockPos pos = zeminBul(world, player, random, false);
+				if (pos != null) {
+					spawn(world, ModEntities.MAVI_CREEPER, pos, random);
 				}
 			}
 

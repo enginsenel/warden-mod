@@ -45,6 +45,11 @@ public final class ModEntities {
 					.makeFireImmune()
 					.maxTrackingRange(10));
 
+	public static final EntityType<MaviCreeperEntity> MAVI_CREEPER = register("mavi_creeper",
+			EntityType.Builder.create(MaviCreeperEntity::new, SpawnGroup.MONSTER)
+					.dimensions(0.6f, 1.7f)
+					.maxTrackingRange(8));
+
 	public static final EntityType<WardenOkuEntity> WARDEN_OKU = register("warden_oku",
 			EntityType.Builder.<WardenOkuEntity>create(WardenOkuEntity::new, SpawnGroup.MISC)
 					.dimensions(0.5f, 0.5f)
@@ -75,6 +80,7 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(WARDEN_RUHU, WardenEntity.addAttributes());
 		FabricDefaultAttributeRegistry.register(KIRMIZI_WARDEN, KirmiziWardenEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(WARDEN_GOLEM, WardenGolemEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(MAVI_CREEPER, MaviCreeperEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(WARDEN_KOYUN, SheepEntity.createSheepAttributes());
 		FabricDefaultAttributeRegistry.register(WARDEN_INEK, CowEntity.createCowAttributes());
 		FabricDefaultAttributeRegistry.register(WARDEN_DOMUZ, PigEntity.createPigAttributes());
