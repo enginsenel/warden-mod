@@ -203,7 +203,7 @@ public class OyunTesti implements FabricClientGameTest {
 				for (CeteUyesi u : cete(sv)) {
 					u.setAiDisabled(true);
 					u.setAttacking(i % 2 == 0);
-					u.refreshPositionAndAngles(-3.5 + i * 1.3, -60, 5, 180, 0);
+					u.refreshPositionAndAngles(-3.5 + i * 1.3, -60, 5, 130, 0);
 					u.setHeadYaw(180);
 					u.setBodyYaw(180);
 					i++;

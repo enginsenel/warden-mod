@@ -64,7 +64,7 @@ def dipcik(m,t,a,k,z):
     elif t=='iskelet': m.c(.8,8.4,9.2,z,z+6,'metal'); m.c(.7,5.6,6.3,z+1.6,z+6,'metal',(-22.5,6,z+6)); m.c(1.5,5,9.5,z+5.8,z+6.8,'siyah')
     elif t=='kisa': m.c(1.1,7.4,9,z,z+3.4,'siyah'); m.c(1.6,5.8,9.3,z+3.2,z+4.4,a)
 def nisangah(m,t,y,z):
-    if t=='nokta': m.c(1.2,y,y+.5,z,z+3,'siyah'); m.c(1.7,y+.5,y+.8,z+.3,z+2.6,'siyah'); m.k(-.85,-.6,y+.8,y+2.4,z+.3,z+2.6,'siyah'); m.k(.6,.85,y+.8,y+2.4,z+.3,z+2.6,'siyah'); m.c(1.7,y+2.3,y+2.6,z+.3,z+2.6,'siyah'); m.c(1.2,y+.8,y+2.3,z+.7,z+.8,'kirmizicam')
+    if t=='nokta': m.c(1.2,y,y+.5,z,z+3,'siyah'); m.c(1.7,y+.5,y+.8,z+.3,z+2.6,'siyah'); m.k(-.85,-.6,y+.8,y+2.4,z+.3,z+2.6,'siyah'); m.k(.6,.85,y+.8,y+2.4,z+.3,z+2.6,'siyah'); m.c(1.7,y+2.3,y+2.6,z+.3,z+2.6,'siyah'); m.c(.22,y+1.44,y+1.66,z+.7,z+.8,'kirmizicam')
     elif t in('kisa','uzun'):
         L=5 if t=='kisa' else 8
         m.c(.9,y,y+.9,z+1,z+1.8,'siyah'); m.c(.9,y,y+.9,z+L-2,z+L-1.2,'siyah')
@@ -189,17 +189,20 @@ def yaz(s,m):
     if s['model'].get('t')=='roket': kab=(8,5,6)
     tab=s['model'].get('t') in('tab','alti'); el=.85 if tab else .8; e1=.72 if tab else .66
     # 3. şahıs: namlu kolun uzandığı yöne baksın
-    Q3=rx(math.radians(-90)); H3=(0,1.2,-1.5)
+    Q3=np.eye(3); H3=(0,0.6,-0.8)
     model=dict(parent='minecraft:block/block',ambientocclusion=False,textures=dict(p='silahmodu:item/silah_paleti',particle='silahmodu:item/silah_paleti'),elements=els,display=dict(
         gui=disp(Qg,sc,cg),
         ground=disp(np.eye(3),.5,c,(0,3,0)),
         fixed=disp(ry(math.radians(90)),min(1.0,15/L),c),
         head=disp(np.eye(3),.8,c,(0,14,0)),
         thirdperson_righthand=disp(Q3,el,kab,H3),thirdperson_lefthand=disp(Q3,el,kab,H3),
-        firstperson_righthand=disp(ry(math.radians(2)),e1,kab,(0.5,1.2,-1)),firstperson_lefthand=disp(ry(math.radians(2)),e1,kab,(0.5,1.2,-1))))
+        firstperson_righthand=disp(np.eye(3),e1,kab,(0.5,1.2,-1)),firstperson_lefthand=disp(np.eye(3),e1,kab,(0.5,1.2,-1))))
     json.dump(model,open(R+f"models/item/{s['id']}.json",'w'),separators=(',',':'))
     json.dump({'model':{'type':'minecraft:model','model':f"silahmodu:item/{s['id']}"},'hand_animation_on_swap':False},open(R+f"items/{s['id']}.json",'w'))
+    n=s['model'].get('nisan'); h=12.05 if n=='nokta' else 12.9 if n=='tasima' else hi[1]+.35
+    NISAN[s['id']]=round(float(.52-(1.2+(h-kab[1])*e1)/16),3)
     return model
+NISAN={}
 # --- önizleme ---
 YUZ=[((0,1,3,2),(-1,0,0)),((4,6,7,5),(1,0,0)),((0,4,5,1),(0,-1,0)),((2,3,7,6),(0,1,0)),((0,2,6,4),(0,0,-1)),((1,5,7,3),(0,0,1))]
 def ciz(m,model,boy):
@@ -228,4 +231,4 @@ if __name__=='__main__':
     for i,s in enumerate(S):
         m=yap(s); mo=yaz(s,m); im=ciz(m,mo,k); sh.paste(im,((i%W)*k,(i//W)*(k+16)),im); dr.text(((i%W)*k+4,(i//W)*(k+16)+k),s['id'],fill=(0,0,0))
         if s['id']=='piyade_tufegi': ciz(m,mo,128).save(R+'icon.png')
-    sh.save('/tmp/silahlar.png')
+    sh.save('/tmp/silahlar.png'); json.dump(NISAN,open('tools/nisan.json','w'))

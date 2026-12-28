@@ -87,6 +87,9 @@ def skin(renk,ceket,ten,sac,tip,seed):
     im.paste(im.crop((0,16,16,32)),(16,48)); im.paste(im.crop((40,16,56,32)),(32,48)); return im
 for CI,(n,r,c) in enumerate(CETE):
     for t in range(4): skin(r,c,TEN[(CI+t)%4],SAC[(CI*3+t)%4],t,CI*10+t).save(A+f'textures/entity/{n}_{t}.png')
+# ===== dürbün =====
+os.makedirs(A+'textures/gui',exist_ok=True); yy,xx=np.mgrid[0:512,0:512]; rr=np.hypot(xx-255.5,yy-255.5); al=np.clip((rr-228)/2,0,1); al=np.maximum(al,np.clip((rr-190)/38,0,1)**2*.55)
+Image.fromarray(np.dstack([np.zeros((512,512,3)),al*255]).astype(np.uint8),'RGBA').save(A+'textures/gui/durbun.png')
 # ===== sesler =====
 SR=44100; rng=np.random.default_rng(3)
 def nz(n): return rng.standard_normal(n)
@@ -157,9 +160,10 @@ def h(it,a,b,sans=None):
 J(D+'loot_table/entities/cete_uyesi.json',{'type':'minecraft:entity','pools':[h(m('gold_nugget'),1,5,.7),h(m('emerald'),1,2,.2),h(m('bread'),1,2,.25)]})
 # ===== Java tablosu =====
 SHL={s:s.upper() for s in SES}
+NIS=json.load(open('tools/nisan.json'))
 L=['package com.engin.silahmodu.item;','','/** tools/silahlar.py tarafından üretilir: 40 silahın özellikleri. */','public enum Silah {']
 for i,s in enumerate(S):
-    L.append(f"\t{s['id'].upper()}(\"{s['id']}\", Tur.{s['tur']}, Mod.{s['mod']}, \"{s['muh']}\", {s['hasar']}f, {s['bek']}, {s['sar']}, {s['dol']}, {s['menzil']}, {s['sapma']}f, {s['sacma']}, {s['tepme']}f, {s['zoom']}f, {'true' if s['oto'] else 'false'}, \"{s['ses']}\", {s['perde']}f, {'true' if s['model'].get('nisan')=='uzun' else 'false'}){';' if i==39 else ','}")
+    L.append(f"\t{s['id'].upper()}(\"{s['id']}\", Tur.{s['tur']}, Mod.{s['mod']}, \"{s['muh']}\", {s['hasar']}f, {s['bek']}, {s['sar']}, {s['dol']}, {s['menzil']}, {s['sapma']}f, {s['sacma']}, {s['tepme']}f, {s['zoom']}f, {'true' if s['oto'] else 'false'}, \"{s['ses']}\", {s['perde']}f, {'true' if s['model'].get('nisan') in ('uzun','kisa') else 'false'}, {NIS[s['id']]}f){';' if i==39 else ','}")
 L.append('''
 	public enum Tur {
 		TABANCA("Tabanca"), SMG("Hafif makineli tabanca"), TUFEK("Piyade tüfeği"), POMPALI("Pompalı"),
@@ -191,9 +195,12 @@ L.append('''
 	public final String ses;
 	public final float perde;
 	public final boolean durbunlu;
+	/** Nişan alınca silahın ekranda ne kadar yükseleceği. */
+	public final float nisanY;
 
 	Silah(String id, Tur tur, Mod mod, String muhimmat, float hasar, int bekleme, int sarjor, int dolum, double menzil,
-			float sapma, int sacma, float tepme, float zoom, boolean otomatik, String ses, float perde, boolean durbunlu) {
+			float sapma, int sacma, float tepme, float zoom, boolean otomatik, String ses, float perde, boolean durbunlu,
+			float nisanY) {
 		this.id = id;
 		this.tur = tur;
 		this.mod = mod;
@@ -211,6 +218,7 @@ L.append('''
 		this.ses = ses;
 		this.perde = perde;
 		this.durbunlu = durbunlu;
+		this.nisanY = nisanY;
 	}
 }''')
 os.makedirs('src/main/java/com/engin/silahmodu/item',exist_ok=True)
