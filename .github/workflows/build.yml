@@ -54,7 +54,11 @@ jobs:
         run: |
           mkdir -p out/ekran
           sudo apt-get update -qq; sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 > /dev/null
-          timeout 1100 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest --no-daemon --console=plain > client.log 2>&1 || echo "CLIENT_TEST_FAILED" >> client.log
+          for i in 1 2 3; do
+            timeout 500 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest --no-daemon --console=plain > client.log 2>&1 && break
+            echo "CLIENT_TEST_FAILED" >> client.log
+            grep -q "Timeout loading world" client.log || break
+          done
           cp client.log out/
           find . -path ./out -prune -o -name '*.png' -path '*screenshots*' -print -exec cp {} out/ekran/ \; || true
       - name: Kaydı silah-ci-log dalına yaz
