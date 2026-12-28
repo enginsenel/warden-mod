@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "NNG",
+  "XK "
+ ],
+ "key": {
+  "N": "silahmodu:namlu",
+  "G": "silahmodu:silah_govdesi",
+  "K": "silahmodu:kabza",
+  "X": "minecraft:coal_block"
+ },
+ "result": {
+  "id": "silahmodu:agir_tufek",
+  "count": 1
+ }
+}

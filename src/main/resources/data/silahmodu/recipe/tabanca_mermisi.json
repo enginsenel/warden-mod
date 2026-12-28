@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "M",
+  "G"
+ ],
+ "key": {
+  "M": "minecraft:copper_ingot",
+  "G": "minecraft:gunpowder"
+ },
+ "result": {
+  "id": "silahmodu:tabanca_mermisi",
+  "count": 24
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "NNN",
+  "XGK"
+ ],
+ "key": {
+  "N": "silahmodu:namlu",
+  "G": "silahmodu:silah_govdesi",
+  "K": "silahmodu:kabza",
+  "X": "minecraft:green_dye"
+ },
+ "result": {
+  "id": "silahmodu:surgulu_nisanci",
+  "count": 1
+ }
+}

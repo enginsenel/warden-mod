@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "NNN",
+  "GGX",
+  " K "
+ ],
+ "key": {
+  "N": "silahmodu:namlu",
+  "G": "silahmodu:silah_govdesi",
+  "K": "silahmodu:kabza",
+  "X": "minecraft:gold_block"
+ },
+ "result": {
+  "id": "silahmodu:agir_makineli",
+  "count": 1
+ }
+}

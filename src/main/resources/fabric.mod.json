@@ -3,6 +3,31 @@
   "id": "silahmodu",
   "version": "${version}",
   "name": "Silah Modu",
+  "description": "40 silah, şarjör sistemi ve sohbete \"çete\" yazınca gelen düşman çeteler.",
+  "authors": [
+    "Engin"
+  ],
+  "license": "MIT",
+  "icon": "assets/silahmodu/icon.png",
   "environment": "*",
-  "depends": { "fabricloader": ">=0.17.0", "minecraft": "~1.21.9", "java": ">=21", "fabric-api": "*" }
+  "entrypoints": {
+    "main": [
+      "com.engin.silahmodu.SilahModu"
+    ],
+    "client": [
+      "com.engin.silahmodu.client.SilahModuClient"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "silahmodu.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.9",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
 }

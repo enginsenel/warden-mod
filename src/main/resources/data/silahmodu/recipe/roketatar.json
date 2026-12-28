@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "NNN",
+  "GXK",
+  "NNN"
+ ],
+ "key": {
+  "N": "silahmodu:namlu",
+  "G": "silahmodu:silah_govdesi",
+  "K": "silahmodu:kabza",
+  "X": "minecraft:tnt"
+ },
+ "result": {
+  "id": "silahmodu:roketatar",
+  "count": 1
+ }
+}

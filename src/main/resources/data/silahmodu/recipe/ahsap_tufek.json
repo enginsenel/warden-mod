@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "NNG",
+  "XK "
+ ],
+ "key": {
+  "N": "silahmodu:namlu",
+  "G": "silahmodu:silah_govdesi",
+  "K": "silahmodu:kabza",
+  "X": "minecraft:oak_planks"
+ },
+ "result": {
+  "id": "silahmodu:ahsap_tufek",
+  "count": 1
+ }
+}

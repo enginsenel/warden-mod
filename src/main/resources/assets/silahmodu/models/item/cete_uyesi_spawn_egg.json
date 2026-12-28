@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "silahmodu:item/cete_uyesi_spawn_egg"
+ }
+}

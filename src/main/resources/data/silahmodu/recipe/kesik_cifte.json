@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "NG",
+  "NK",
+  "X "
+ ],
+ "key": {
+  "N": "silahmodu:namlu",
+  "G": "silahmodu:silah_govdesi",
+  "K": "silahmodu:kabza",
+  "X": "minecraft:flint"
+ },
+ "result": {
+  "id": "silahmodu:kesik_cifte",
+  "count": 1
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "NG",
+  "NK",
+  "X "
+ ],
+ "key": {
+  "N": "silahmodu:namlu",
+  "G": "silahmodu:silah_govdesi",
+  "K": "silahmodu:kabza",
+  "X": "minecraft:gunpowder"
+ },
+ "result": {
+  "id": "silahmodu:taktik_pompali",
+  "count": 1
+ }
+}

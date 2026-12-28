@@ -1,0 +1,92 @@
+{
+ "tabanca": {
+  "subtitle": "ses.silahmodu.tabanca",
+  "sounds": [
+   "silahmodu:tabanca"
+  ]
+ },
+ "smg": {
+  "subtitle": "ses.silahmodu.smg",
+  "sounds": [
+   "silahmodu:smg"
+  ]
+ },
+ "tufek": {
+  "subtitle": "ses.silahmodu.tufek",
+  "sounds": [
+   "silahmodu:tufek"
+  ]
+ },
+ "pompali": {
+  "subtitle": "ses.silahmodu.pompali",
+  "sounds": [
+   "silahmodu:pompali"
+  ]
+ },
+ "nisanci": {
+  "subtitle": "ses.silahmodu.nisanci",
+  "sounds": [
+   "silahmodu:nisanci"
+  ]
+ },
+ "makineli": {
+  "subtitle": "ses.silahmodu.makineli",
+  "sounds": [
+   "silahmodu:makineli"
+  ]
+ },
+ "susturucu": {
+  "subtitle": "ses.silahmodu.susturucu",
+  "sounds": [
+   "silahmodu:susturucu"
+  ]
+ },
+ "roket": {
+  "subtitle": "ses.silahmodu.roket",
+  "sounds": [
+   "silahmodu:roket"
+  ]
+ },
+ "bombaatar": {
+  "subtitle": "ses.silahmodu.bombaatar",
+  "sounds": [
+   "silahmodu:bombaatar"
+  ]
+ },
+ "alev": {
+  "subtitle": "ses.silahmodu.alev",
+  "sounds": [
+   "silahmodu:alev"
+  ]
+ },
+ "lazer": {
+  "subtitle": "ses.silahmodu.lazer",
+  "sounds": [
+   "silahmodu:lazer"
+  ]
+ },
+ "doldur": {
+  "subtitle": "ses.silahmodu.doldur",
+  "sounds": [
+   "silahmodu:doldur"
+  ]
+ },
+ "bos": {
+  "subtitle": "ses.silahmodu.bos",
+  "sounds": [
+   "silahmodu:bos"
+  ]
+ },
+ "kafadan": {
+  "subtitle": "ses.silahmodu.kafadan",
+  "sounds": [
+   "silahmodu:kafadan"
+  ]
+ },
+ "cete_alarm": {
+  "subtitle": "ses.silahmodu.cete_alarm",
+  "sounds": [
+   "silahmodu:cete_alarm"
+  ]
+ }
+}
