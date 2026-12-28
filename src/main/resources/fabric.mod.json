@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "silahmodu",
+  "version": "${version}",
+  "name": "Silah Modu",
+  "environment": "*",
+  "depends": { "fabricloader": ">=0.17.0", "minecraft": "~1.21.9", "java": ">=21", "fabric-api": "*" }
+}
