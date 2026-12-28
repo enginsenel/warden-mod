@@ -61,6 +61,7 @@ jobs:
         if: always()
         run: |
           mkdir -p out; cp build.log out/ 2>/dev/null || true
+          cp build/libs/silah-modu-1.21.9-1.0.0.jar out/ 2>/dev/null || true
           echo "${GITHUB_SHA} ${{ steps.derle.outcome }}" > out/sonuc.txt
           cd out
           git init -q -b silah-ci-log

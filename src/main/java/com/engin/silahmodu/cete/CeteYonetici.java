@@ -154,7 +154,7 @@ public final class CeteYonetici {
 		}
 		BASKINLAR.add(new Baskin(p, cete, uyeler));
 		p.networkHandler.sendPacket(new SubtitleS2CPacket(Text.literal(uyeler.size() + " kişi geliyor!").formatted(Formatting.GRAY)));
-		p.networkHandler.sendPacket(new TitleS2CPacket(Text.literal(cete.ad).formatted(cete.renk, Formatting.BOLD)));
+		p.networkHandler.sendPacket(new TitleS2CPacket(Text.literal(cete.ad).formatted(cete.renk)));
 		w.playSound(null, p.getX(), p.getY(), p.getZ(), SilahModu.ses("cete_alarm"), SoundCategory.HOSTILE, 0.8f, 1f);
 		return true;
 	}
@@ -209,7 +209,7 @@ public final class CeteYonetici {
 
 	private static void kazandi(ServerPlayerEntity p, Baskin b) {
 		p.networkHandler.sendPacket(new SubtitleS2CPacket(Text.literal("Ödül çantana eklendi").formatted(Formatting.GRAY)));
-		p.networkHandler.sendPacket(new TitleS2CPacket(Text.literal("Çete temizlendi!").formatted(Formatting.GREEN, Formatting.BOLD)));
+		p.networkHandler.sendPacket(new TitleS2CPacket(Text.literal("Çete temizlendi!").formatted(Formatting.GREEN)));
 		for (ItemStack st : List.of(new ItemStack(Items.EMERALD, 5),
 				new ItemStack(ModEsyalar.MUHIMMAT.get("tabanca_mermisi"), 32),
 				new ItemStack(ModEsyalar.MUHIMMAT.get("tufek_mermisi"), 32))) {

@@ -6,7 +6,7 @@ import net.minecraft.util.Formatting;
 public enum Cete {
 	KIZIL_KURTLAR("Kızıl Kurtlar", "Kızıl Kurt", "kizil_kurtlar", Formatting.RED, BossBar.Color.RED),
 	KARA_YILANLAR("Kara Yılanlar", "Kara Yılan", "kara_yilanlar", Formatting.GREEN, BossBar.Color.GREEN),
-	MAVI_KOPEKBALIKLARI("Mavi Köpekbalıkları", "Mavi Köpekbalığı", "mavi_kopekbaliklari", Formatting.BLUE, BossBar.Color.BLUE),
+	MAVI_KOPEKBALIKLARI("Köpekbalıkları", "Köpekbalığı", "mavi_kopekbaliklari", Formatting.BLUE, BossBar.Color.BLUE),
 	ALTIN_AKREPLER("Altın Akrepler", "Altın Akrep", "altin_akrepler", Formatting.GOLD, BossBar.Color.YELLOW);
 
 	public final String ad;

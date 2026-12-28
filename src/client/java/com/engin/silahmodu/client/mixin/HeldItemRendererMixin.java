@@ -38,7 +38,7 @@ public class HeldItemRendererMixin {
 		float n = Nisan.oran(tickProgress);
 		float t = Nisan.tepme(tickProgress);
 		float s = player.getMainArm() == Arm.RIGHT ? 1f : -1f;
-		matrices.translate(-0.525f * s * n, 0.13f * n, 0.05f * n + t * 0.05f);
+		matrices.translate(-0.591f * s * n, Nisan.yukselt() * n, -0.05f * n + t * 0.05f);
 		matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(t * 1.6f));
 	}
 }

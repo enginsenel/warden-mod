@@ -102,17 +102,17 @@ public class SilahliSaldiriGoal extends Goal {
 			seri = s.mod == Silah.Mod.ALEV ? 10 : s.otomatik ? 3 + uye.getRandom().nextInt(4) : s.tur == Silah.Tur.TABANCA ? 2 : 1;
 		}
 		// oyuncuya kaçma şansı veren sapma
-		float sapma = (s.tur == Silah.Tur.NISANCI ? 2.5f : s.tur == Silah.Tur.POMPALI ? 8f : 7f) * (uye.reisMi() ? 0.75f : 1f);
+		float sapma = (s.tur == Silah.Tur.NISANCI ? 4f : s.tur == Silah.Tur.POMPALI ? 10f : 10f) * (uye.reisMi() ? 0.75f : 1f);
 		Vec3d hedef = new Vec3d(h.getX(), h.getBodyY(0.6), h.getZ());
 		if (s.mod == Silah.Mod.BOMBA) {
 			hedef = hedef.add(0, uzak * uzak * 0.011, 0);
 		}
 		Vec3d yon = hedef.subtract(uye.getEyePos()).normalize();
-		Ates.atesEt(w, uye, s, yon, sapma, 0.4f, uye.reisMi() ? 8f : 6f);
+		Ates.atesEt(w, uye, s, yon, sapma, 0.28f, uye.reisMi() ? 5f : 4f);
 		if (--seri > 0) {
 			bekle = Math.max(1, s.bekleme - 1);
 		} else {
-			bekle = Math.max(28, s.bekleme) + uye.getRandom().nextInt(25) + (s.tur == Silah.Tur.NISANCI || s.tur == Silah.Tur.AGIR ? 30 : 0);
+			bekle = Math.max(35, s.bekleme) + uye.getRandom().nextInt(35) + (s.tur == Silah.Tur.NISANCI || s.tur == Silah.Tur.AGIR ? 30 : 0);
 		}
 	}
 }

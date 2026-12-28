@@ -80,7 +80,7 @@ public final class Ates {
 		}
 		SONRAKI.put(p.getUuid(), Math.max(sonraki, simdi - 1) + s.bekleme);
 		SilahItem.mermiAyarla(stack, mermi - 1);
-		float sapma = nisan ? s.sapma * 0.4f : s.sapma + (s.durbunlu ? 4f : 0f);
+		float sapma = nisan ? s.sapma * 0.4f : s.sapma + (s.tur == Silah.Tur.NISANCI ? 4f : 0f);
 		if (p.isSprinting()) {
 			sapma *= 1.4f;
 		}

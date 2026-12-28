@@ -13,6 +13,7 @@ public final class Nisan {
 	private static float oncekiTepme;
 	private static float zoom = 1f;
 	private static boolean durbunlu;
+	private static float yukselt;
 
 	private Nisan() {
 	}
@@ -24,6 +25,7 @@ public final class Nisan {
 		tepme *= 0.55f;
 		if (s != null) {
 			zoom = s.zoom;
+			yukselt = s.nisanY;
 			durbunlu = s.durbunlu;
 		} else {
 			durbunlu = false;
@@ -36,6 +38,10 @@ public final class Nisan {
 
 	public static float oran(float td) {
 		return MathHelper.lerp(td, oncekiOran, oran);
+	}
+
+	public static float yukselt() {
+		return yukselt;
 	}
 
 	public static float tepme(float td) {

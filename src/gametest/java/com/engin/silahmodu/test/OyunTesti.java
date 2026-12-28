@@ -69,6 +69,7 @@ public class OyunTesti implements FabricClientGameTest {
 			s.runCommand("difficulty normal");
 			s.runCommand("gamerule doMobSpawning false");
 			s.runCommand("gamerule sendCommandFeedback false");
+			s.runCommand("gamemode creative @a");
 			s.runCommand("tp @a 0.5 -60 0.5 0 0");
 			s.computeOnServer(sv -> {
 				long n = sv.getRecipeManager().values().stream().filter(r -> r.id().getValue().getNamespace().equals("silahmodu")).count();
@@ -137,7 +138,7 @@ public class OyunTesti implements FabricClientGameTest {
 				ver(c, s, g);
 				c.takeScreenshot("el_" + g);
 			}
-			for (String g : new String[] {"polis_tabancasi", "piyade_tufegi", "col_tufegi", "surgulu_nisanci"}) {
+			for (String g : new String[] {"polis_tabancasi", "piyade_tufegi", "kompakt_smg", "kisa_govdeli_tufek", "roketatar", "doner_namlulu", "altipatlar", "surgulu_nisanci"}) {
 				ver(c, s, g);
 				c.getInput().holdKey(o -> o.useKey);
 				c.waitTicks(8);
@@ -149,7 +150,7 @@ public class OyunTesti implements FabricClientGameTest {
 				c.runOnClient(mc -> mc.options.setPerspective(pr));
 				for (String g : new String[] {"polis_tabancasi", "piyade_tufegi", "roketatar"}) {
 					ver(c, s, g);
-					s.runCommand("tp @a 0.5 -60 0.5 30 0");
+					s.runCommand("tp @a 0.5 -60 0.5 " + (pr == Perspective.THIRD_PERSON_FRONT ? "0" : "40") + " 0");
 					c.waitTicks(10);
 					c.takeScreenshot("ucuncu_" + pr.name().toLowerCase() + "_" + g);
 				}

@@ -26,7 +26,7 @@ import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public class SilahModuClient implements ClientModInitializer {
-	private static final Identifier DURBUN = Identifier.ofVanilla("textures/misc/spyglass_scope.png");
+	private static final Identifier DURBUN = SilahModu.id("textures/gui/durbun.png");
 	public static KeyBinding doldurTusu;
 	private static int bekle;
 	private static int isabet;
